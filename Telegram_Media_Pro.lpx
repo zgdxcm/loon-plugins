@@ -1,0 +1,132 @@
+#!name = Telegram访问增强_媒体加速Pro版
+#!desc = Telegram 域名、Web DC 入口、MTProto IP 段与 ASN 分流；导入时自选策略组，图片视频走所选策略
+#!author = 综合优化版 v5 媒体加速Pro版
+#!date = 2026-12-25
+#!tag = 网络优化,Telegram
+#!type = normal
+
+# ============================================
+# Loon 插件版说明
+# 1. 插件 [Rule] 只能使用 DIRECT / REJECT / PROXY 三类策略，
+#    不能写死某个策略组名（如「电报信息」）。
+#    这里全部写 PROXY，导入插件时 Loon 会让你自选策略组，
+#    之后也能在插件设置里随时改选。
+# 2. 原稿 [General] 里的 always-raw-tcp-hosts、tcp-fast-open
+#    是 Surge 的写法，Loon 插件的 [General] 不支持这两项，
+#    写进去也不会生效，所以已移除。
+#    Loon 的 TCP Fast Open 是节点/订阅级别的 fast-open 设置，
+#    需要的话在节点或订阅设置里开启。
+# 3. 建议自选策略时选延迟最低、带宽好的节点组，
+#    Telegram 媒体下载走 MTProto 直连 DC IP，节点质量决定速度。
+#
+# DC 分布参考
+# DC1(pluto/kws1/zws1) ASN59930
+# DC2(venus/kws2/zws2) ASN44907
+# DC3(aurora/kws3/zws3) ASN211157
+# DC4(vesta/kws4/zws4) ASN62041
+# DC5(flora/kws5/zws5) ASN62014
+# ============================================
+
+[Rule]
+# ===== Telegram 域名 =====
+DOMAIN,api.imem.app,PROXY
+DOMAIN,api.swiftgram.app,PROXY
+DOMAIN-SUFFIX,cdn-telegram.org,PROXY
+DOMAIN-SUFFIX,cdn.telegram.org,PROXY
+DOMAIN-SUFFIX,cdn1.telegram.org,PROXY
+DOMAIN-SUFFIX,cdn2.telegram.org,PROXY
+DOMAIN-SUFFIX,cdn3.telegram.org,PROXY
+DOMAIN-SUFFIX,cdn4.telegram.org,PROXY
+DOMAIN-SUFFIX,cdn5.telegram.org,PROXY
+DOMAIN-SUFFIX,comments.app,PROXY
+DOMAIN-SUFFIX,contest.com,PROXY
+DOMAIN-SUFFIX,graph.org,PROXY
+DOMAIN-SUFFIX,legra.ph,PROXY
+DOMAIN-SUFFIX,mbrx.app,PROXY
+DOMAIN-SUFFIX,quiz.directory,PROXY
+DOMAIN-SUFFIX,stel.com,PROXY
+DOMAIN-SUFFIX,t.me,PROXY
+DOMAIN-SUFFIX,tdesktop.com,PROXY
+DOMAIN-SUFFIX,telega.one,PROXY
+DOMAIN-SUFFIX,telegra.ph,PROXY
+DOMAIN-SUFFIX,telegram-cdn.org,PROXY
+DOMAIN-SUFFIX,telegram.dog,PROXY
+DOMAIN-SUFFIX,telegram.me,PROXY
+DOMAIN-SUFFIX,telegram.org,PROXY
+DOMAIN-SUFFIX,telegram.space,PROXY
+DOMAIN-SUFFIX,telegramdownload.com,PROXY
+DOMAIN-SUFFIX,telesco.pe,PROXY
+DOMAIN-SUFFIX,tg.dev,PROXY
+DOMAIN-SUFFIX,tx.me,PROXY
+DOMAIN-SUFFIX,usercontent.dev,PROXY
+DOMAIN-KEYWORD,nicegram,PROXY
+
+# ===== Telegram Web DC endpoints =====
+# DC1
+DOMAIN,pluto.web.telegram.org,PROXY
+DOMAIN,pluto-1.web.telegram.org,PROXY
+DOMAIN,kws1.web.telegram.org,PROXY
+DOMAIN,kws1-1.web.telegram.org,PROXY
+DOMAIN,zws1.web.telegram.org,PROXY
+DOMAIN,zws1-1.web.telegram.org,PROXY
+# DC2
+DOMAIN,venus.web.telegram.org,PROXY
+DOMAIN,venus-1.web.telegram.org,PROXY
+DOMAIN,kws2.web.telegram.org,PROXY
+DOMAIN,kws2-1.web.telegram.org,PROXY
+DOMAIN,zws2.web.telegram.org,PROXY
+DOMAIN,zws2-1.web.telegram.org,PROXY
+# DC3
+DOMAIN,aurora.web.telegram.org,PROXY
+DOMAIN,aurora-1.web.telegram.org,PROXY
+DOMAIN,kws3.web.telegram.org,PROXY
+DOMAIN,kws3-1.web.telegram.org,PROXY
+DOMAIN,zws3.web.telegram.org,PROXY
+DOMAIN,zws3-1.web.telegram.org,PROXY
+# DC4
+DOMAIN,vesta.web.telegram.org,PROXY
+DOMAIN,vesta-1.web.telegram.org,PROXY
+DOMAIN,kws4.web.telegram.org,PROXY
+DOMAIN,kws4-1.web.telegram.org,PROXY
+DOMAIN,zws4.web.telegram.org,PROXY
+DOMAIN,zws4-1.web.telegram.org,PROXY
+# DC5
+DOMAIN,flora.web.telegram.org,PROXY
+DOMAIN,flora-1.web.telegram.org,PROXY
+DOMAIN,kws5.web.telegram.org,PROXY
+DOMAIN,kws5-1.web.telegram.org,PROXY
+DOMAIN,zws5.web.telegram.org,PROXY
+DOMAIN,zws5-1.web.telegram.org,PROXY
+
+# ===== Telegram MTProto IP 段 =====
+# DC1 - 阿姆斯特丹
+IP-CIDR,91.108.4.0/22,PROXY,no-resolve
+# DC2 - 阿姆斯特丹
+IP-CIDR,91.108.8.0/22,PROXY,no-resolve
+# DC3 - 阿姆斯特丹
+IP-CIDR,91.108.12.0/22,PROXY,no-resolve
+# DC4 - 阿姆斯特丹
+IP-CIDR,91.108.16.0/22,PROXY,no-resolve
+# DC5 - 新加坡
+IP-CIDR,91.108.20.0/22,PROXY,no-resolve
+# DC6/其他
+IP-CIDR,91.108.56.0/22,PROXY,no-resolve
+# 通用段
+IP-CIDR,149.154.160.0/20,PROXY,no-resolve
+IP-CIDR,109.239.140.0/24,PROXY,no-resolve
+IP-CIDR,5.28.192.0/18,PROXY,no-resolve
+IP-CIDR,139.59.210.98/32,PROXY,no-resolve
+IP-CIDR,196.55.216.167/32,PROXY,no-resolve
+
+# ===== Telegram IPv6 段 =====
+IP-CIDR6,2001:67c:4e8::/48,PROXY,no-resolve
+IP-CIDR6,2001:b28:f23c::/47,PROXY,no-resolve
+IP-CIDR6,2001:b28:f23f::/48,PROXY,no-resolve
+IP-CIDR6,2a0a:f280::/29,PROXY,no-resolve
+
+# ===== Telegram ASN =====
+IP-ASN,211157,PROXY,no-resolve
+IP-ASN,44907,PROXY,no-resolve
+IP-ASN,59930,PROXY,no-resolve
+IP-ASN,62014,PROXY,no-resolve
+IP-ASN,62041,PROXY,no-resolve
