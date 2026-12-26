@@ -2,7 +2,7 @@
 #!desc = Telegram 域名、Web DC 入口、MTProto IP 段与 ASN 分流；导入时自选策略组，图片视频走所选策略
 #!author = 综合优化版 v5 媒体加速Pro版
 #!icon = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png
-#!date = 2026-12-25
+#!date = 2026-12-26
 #!tag = 网络优化,Telegram
 #!type = normal
 
@@ -33,12 +33,6 @@
 DOMAIN,api.imem.app,PROXY
 DOMAIN,api.swiftgram.app,PROXY
 DOMAIN-SUFFIX,cdn-telegram.org,PROXY
-DOMAIN-SUFFIX,cdn.telegram.org,PROXY
-DOMAIN-SUFFIX,cdn1.telegram.org,PROXY
-DOMAIN-SUFFIX,cdn2.telegram.org,PROXY
-DOMAIN-SUFFIX,cdn3.telegram.org,PROXY
-DOMAIN-SUFFIX,cdn4.telegram.org,PROXY
-DOMAIN-SUFFIX,cdn5.telegram.org,PROXY
 DOMAIN-SUFFIX,comments.app,PROXY
 DOMAIN-SUFFIX,contest.com,PROXY
 DOMAIN-SUFFIX,graph.org,PROXY
@@ -62,42 +56,7 @@ DOMAIN-SUFFIX,tx.me,PROXY
 DOMAIN-SUFFIX,usercontent.dev,PROXY
 DOMAIN-KEYWORD,nicegram,PROXY
 
-# ===== Telegram Web DC endpoints =====
-# DC1
-DOMAIN,pluto.web.telegram.org,PROXY
-DOMAIN,pluto-1.web.telegram.org,PROXY
-DOMAIN,kws1.web.telegram.org,PROXY
-DOMAIN,kws1-1.web.telegram.org,PROXY
-DOMAIN,zws1.web.telegram.org,PROXY
-DOMAIN,zws1-1.web.telegram.org,PROXY
-# DC2
-DOMAIN,venus.web.telegram.org,PROXY
-DOMAIN,venus-1.web.telegram.org,PROXY
-DOMAIN,kws2.web.telegram.org,PROXY
-DOMAIN,kws2-1.web.telegram.org,PROXY
-DOMAIN,zws2.web.telegram.org,PROXY
-DOMAIN,zws2-1.web.telegram.org,PROXY
-# DC3
-DOMAIN,aurora.web.telegram.org,PROXY
-DOMAIN,aurora-1.web.telegram.org,PROXY
-DOMAIN,kws3.web.telegram.org,PROXY
-DOMAIN,kws3-1.web.telegram.org,PROXY
-DOMAIN,zws3.web.telegram.org,PROXY
-DOMAIN,zws3-1.web.telegram.org,PROXY
-# DC4
-DOMAIN,vesta.web.telegram.org,PROXY
-DOMAIN,vesta-1.web.telegram.org,PROXY
-DOMAIN,kws4.web.telegram.org,PROXY
-DOMAIN,kws4-1.web.telegram.org,PROXY
-DOMAIN,zws4.web.telegram.org,PROXY
-DOMAIN,zws4-1.web.telegram.org,PROXY
-# DC5
-DOMAIN,flora.web.telegram.org,PROXY
-DOMAIN,flora-1.web.telegram.org,PROXY
-DOMAIN,kws5.web.telegram.org,PROXY
-DOMAIN,kws5-1.web.telegram.org,PROXY
-DOMAIN,zws5.web.telegram.org,PROXY
-DOMAIN,zws5-1.web.telegram.org,PROXY
+# Telegram Web DC 入口（pluto/kws/zws 等）已被 DOMAIN-SUFFIX,telegram.org 覆盖，不再逐条列出
 
 # ===== Telegram MTProto IP 段 =====
 # DC1 - 阿姆斯特丹
