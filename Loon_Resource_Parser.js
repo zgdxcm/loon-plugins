@@ -19,11 +19,11 @@ function describeConfig() {
   var parts = [];
   if (emoji) parts.push("去除 Emoji");
   if (flag) parts.push("添加旗帜");
-  if (rename) parts.push("文本替换=" + rename);
+  if (rename) parts.push("正则命名=" + rename);
   if (pre) parts.push("节点前缀=" + pre);
   if (suf) parts.push("节点后缀=" + suf);
-  if (sort) parts.push("节点排序=" + sort);
-  if (exc) parts.push("排除节点=" + exc);
+  if (sort) parts.push("正则排序=" + sort);
+  if (exc) parts.push("正则过滤=" + exc);
   if (tlsProfile && str(tlsProfile).trim() !== "不处理") parts.push("指纹=" + tlsProfile);
   return parts.join("，");
 }
@@ -123,36 +123,50 @@ function parseRename() {
     if (idx === -1) continue;
     var from = unescapeRenameText(item.slice(0, idx)).trim();
     var to = unescapeRenameText(item.slice(idx + 1)).trim();
-    if (from) renamePairs.push([from, to]);
+    if (!from) continue;
+    var re = null;
+    try { re = new RegExp(from, "g"); } catch (e) { console.log("[解析器][正则命名] 正则无效，按文本替换：" + from); }
+    renamePairs.push([re, from, to]);
   }
 }
 function applyRename(name) {
   var n = str(name);
   for (var i = 0; i < renamePairs.length; i++) {
-    n = n.split(renamePairs[i][0]).join(renamePairs[i][1]);
+    var pair = renamePairs[i];
+    if (pair[0]) { pair[0].lastIndex = 0; n = n.replace(pair[0], pair[2]); }
+    else n = n.split(pair[1]).join(pair[2]);
   }
   return n;
+}
+function compileRegexList(value, label) {
+  var out = [];
+  var items = splitEscaped(str(value), ",");
+  for (var i = 0; i < items.length; i++) {
+    var kw = unescapeRenameText(items[i]).trim();
+    if (!kw) continue;
+    var re = null;
+    try { re = new RegExp(kw); } catch (e) { console.log("[解析器][" + label + "] 正则无效，按关键词匹配：" + kw); }
+    out.push([re, kw]);
+  }
+  return out;
+}
+function regexListTest(list, name) {
+  var n = str(name);
+  for (var i = 0; i < list.length; i++) {
+    if (list[i][0] ? list[i][0].test(n) : n.indexOf(list[i][1]) !== -1) return i;
+  }
+  return -1;
 }
 var sortKeywords = [];
 var hasSort = false;
 function parseSort() {
-  sortKeywords = [];
-  hasSort = false;
-  if (!sort) return;
-  var items = str(sort).split(",");
-  for (var i = 0; i < items.length; i++) {
-    var kw = items[i].trim();
-    if (kw) sortKeywords.push(kw);
-  }
+  sortKeywords = sort ? compileRegexList(sort, "正则排序") : [];
   hasSort = sortKeywords.length > 0;
 }
 function getSortIndex(name) {
   if (!hasSort) return -1;
-  var n = str(name);
-  for (var i = 0; i < sortKeywords.length; i++) {
-    if (n.indexOf(sortKeywords[i]) !== -1) return i;
-  }
-  return sortKeywords.length;
+  var idx = regexListTest(sortKeywords, name);
+  return idx === -1 ? sortKeywords.length : idx;
 }
 function sortItemsByName(items) {
   if (!hasSort || !items.length) return items;
@@ -167,23 +181,12 @@ function sortItemsByName(items) {
 var excludeKeywords = [];
 var hasExclude = false;
 function parseExclude() {
-  excludeKeywords = [];
-  hasExclude = false;
-  if (!exc) return;
-  var items = str(exc).split(",");
-  for (var i = 0; i < items.length; i++) {
-    var kw = items[i].trim();
-    if (kw) excludeKeywords.push(kw);
-  }
+  excludeKeywords = exc ? compileRegexList(exc, "正则过滤") : [];
   hasExclude = excludeKeywords.length > 0;
 }
 function isExcludedName(name) {
   if (!hasExclude) return false;
-  var n = str(name);
-  for (var i = 0; i < excludeKeywords.length; i++) {
-    if (n.indexOf(excludeKeywords[i]) !== -1) return true;
-  }
-  return false;
+  return regexListTest(excludeKeywords, name) !== -1;
 }
 function filterExcludedItems(items) {
   if (!hasExclude || !items.length) return { kept: items, dropped: 0 };

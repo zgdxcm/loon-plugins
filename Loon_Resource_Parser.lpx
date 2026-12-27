@@ -1,5 +1,5 @@
 #!name=Loon资源解析器
-#!desc=主要用于 Loon 标准订阅，对 URI、Base64 URI 及 Clash/Mihomo YAML 订阅提供支持可能效果会有差异。可设置前后缀、添加旗帜（按名称关键词，台湾为🇨🇳）、去除 Emoji、文本替换、关键词排序、关键词排除节点、TLS ClientHello 指纹修改。支持逐行导入节点与订阅合并后统一处理。不适用于加密订阅，拉取失败或无法处理时回退原订阅，🎈请到订阅管理界面配置解析器。
+#!desc=主要用于 Loon 标准订阅，对 URI、Base64 URI 及 Clash/Mihomo YAML 订阅提供支持可能效果会有差异。可设置前后缀、添加旗帜（按名称关键词，台湾为🇨🇳）、去除 Emoji、正则命名、正则排序、正则过滤、TLS ClientHello 指纹修改。支持逐行导入节点与订阅合并后统一处理。不适用于加密订阅，拉取失败或无法处理时回退原订阅，🎈请到订阅管理界面配置解析器。
 #!author=mc2u[https://github.com/mc2u],吃白饭的大肥鱼[https://www.deepseek.com]（旗帜功能修改）
 #!tag=解析器,节点,订阅
 #!system=
@@ -13,9 +13,9 @@
 [Argument]
 pre = input,"",tag=节点前缀,desc=添加到所有节点名称开头 和去除 Emoji 不冲突
 suf = input,"",tag=节点后缀,desc=添加到所有节点名称末尾 和去除 Emoji 不冲突
-rename = input,"",tag=文本替换,desc=格式为 旧文本:新文本 多个规则用英文逗号分隔 例如 香港:HK,日本:JP 如需匹配英文冒号、逗号、反斜杠，分别写作 \:、\,、\\
-sort = input,"",tag=节点排序,desc=按关键词先后顺序排序 使用英文逗号分隔例如 香港,日本,新加坡
-exc = input,"",tag=排除节点,desc=按关键词排除订阅节点 名称含任一关键词即丢弃 使用英文逗号分隔例如 官网,0.1倍,20倍 对导入节点同样生效
+rename = input,"",tag=正则命名,desc=格式为 正则:替换文本 多个规则用英文逗号分隔 替换文本可用 $1 引用捕获组 例如 香港|HK:港区,节点(\d+):Node $1 正则中的英文冒号、逗号需写作 \:、\,
+sort = input,"",tag=正则排序,desc=按正则先后顺序排序 多个正则用英文逗号分隔 例如 香港|HK,日本|JP,新加坡|SG 正则中的英文逗号需写作 \,
+exc = input,"",tag=正则过滤,desc=名称匹配任一正则即丢弃 多个正则用英文逗号分隔 例如 官网|到期,(0\.1|20)倍 对导入节点同样生效 正则中的英文逗号需写作 \,
 flag = switch,true,tag=添加旗帜,desc=按节点名称中的国家/地区关键词在名称开头添加旗帜 台湾使用🇨🇳 已有旗帜会替换为匹配结果 识别不到则不加
 emoji = switch,false,tag=去除 Emoji,desc=去除节点名称中的 Emoji 和旗帜 不影响自定义添加的 Emoji
 importNodes = input,"",tag=导入节点,desc=粘贴要导入的节点链接（不是订阅）每行一个（vless://  anytls://等格式 ）会与订阅合并后统一输出不要塞奇奇怪怪的东西进来
