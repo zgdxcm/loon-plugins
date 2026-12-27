@@ -15,3 +15,13 @@ https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Telegram_Media_Pro.lp
 ```
 
 导入时选择要走的策略组（建议选延迟最低、带宽好的节点组），之后可在插件设置里随时改选。
+
+### 特来电签到与CK自动刷新
+
+特来电小程序每日签到，自动捕获并刷新登录态（原作者 TG@ZenMoFiShi，QX 版改 Loon 版）。导入后先在小程序「我的 → 签到」选好奖品并开始打卡，再进入签到页一次完成 CK 捕获，之后每天 08:25 自动签到；插件详情里也可手动运行签到。需要 MitM 开启且证书已信任。
+
+导入链接：
+
+```
+https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Teld_CheckIn.lpx
+```

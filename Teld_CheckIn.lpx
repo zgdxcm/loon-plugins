@@ -1,0 +1,28 @@
+#!name = 特来电签到与CK自动刷新
+#!desc = 特来电小程序每日签到，自动获取并刷新登录态；只签已在小程序开始打卡的奖品，未开始打卡时通知可选奖品。先在特来电小程序「我的 → 签到」选择一个奖品并开始打卡，再进入签到页一次完成凭证捕获，之后每天 08:25 自动签到
+#!author = TG@ZenMoFiShi（Loon 适配）
+#!date = 2026-12-28
+#!tag = 签到,特来电
+#!type = normal
+
+# ============================================
+# Loon 插件版说明
+# 原稿是 Quantumult X 版（rewrite_local + task_local），
+# 这里改成 Loon 的 [Script] + [MitM]，脚本本体 Teld_CheckIn.js
+# 已把存储、通知、HTTP 请求换成 Loon 对应 API，签到逻辑不变。
+#
+# 使用方法：
+# 1. 导入本插件，确保 MitM 已开启且证书已信任；
+# 2. 打开特来电小程序「我的 → 签到」，选好奖品并开始打卡，
+#    再进入签到页一次，收到「CK 获取成功」通知即捕获完成；
+# 3. 之后每天 08:25 自动签到并刷新登录态；
+# 4. 想立刻试一次，可在插件详情里手动运行「特来电手动签到」。
+# ============================================
+
+[Script]
+http-request ^https:\/\/sgi\.teld\.(?:cn|cc)\/api\/[Ii]nvoke script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Teld_CheckIn.js,requires-body=true,timeout=10,tag=特来电CK捕获
+cron "25 8 * * *" script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Teld_CheckIn.js,timeout=120,tag=特来电签到与CK刷新
+generic script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Teld_CheckIn.js,timeout=120,tag=特来电手动签到
+
+[MitM]
+hostname = sgi.teld.cn, sgi.teld.cc
