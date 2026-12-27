@@ -1,6 +1,7 @@
 #!name = 中国移动签到
 #!desc = 中国移动「签到有礼」每日自动签到并领取可领奖励；自动捕获活动 CK、App 登录凭证与自动登录模板，CK 失效时自动刷新（打开中国移动 App → 我的 → 签到有礼，进入签到页一次即可自动获取）
 #!author = TG@ZenMoFiShi（Loon 适配）
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6c/b1/2b/6cb12b04-241d-1b2b-83b9-a73d04ff5200/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg
 #!date = 2026-12-28
 #!tag = 签到,中国移动
 #!type = normal
@@ -18,7 +19,6 @@
 # 2. 打开中国移动 App → 我的 → 签到有礼，进入签到页一次，
 #    收到「CK 已获取」通知即捕获完成；
 # 3. 之后每天 08:05 自动签到，CK 失效会自动刷新；
-# 4. 想立刻试一次，可在插件详情里手动运行「中国移动手动签到」。
 # ============================================
 
 [Script]
@@ -29,7 +29,6 @@ http-response ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin script-path=https
 http-request ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign.js,requires-body=true,timeout=10,tag=中国移动自动登录模板捕获
 http-response ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign.js,requires-body=true,timeout=10,tag=中国移动自动登录响应捕获
 cron "5 8 * * *" script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign.js,timeout=180,tag=中国移动签到
-generic script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign.js,timeout=180,tag=中国移动手动签到
 
 [MitM]
 hostname = wx.10086.cn, client.app.coc.10086.cn

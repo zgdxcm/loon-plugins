@@ -8,7 +8,6 @@
 - http-request 捕获余额/资料/邀请接口请求参数里的账号 CK（多账号）
 - http-response 捕获邀请码，允许绑定时任务里自动回填
 - cron 每天 08:25 自动签到 + 5 次视频奖励（每次间隔 30 秒）
-- generic 可在插件里手动运行
 - 插件参数 policy 可填出口策略组名或 DIRECT，留空走默认路由；
   某账号被风控（retcode 100008）时会自动切直连重试并记住
 原 QX 版：https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/pingme.js

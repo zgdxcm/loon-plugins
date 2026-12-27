@@ -1,6 +1,7 @@
 #!name = PingMe 每日签到与视频奖励
 #!desc = PingMe 每日自动签到 + 5 次视频奖励（每次间隔 30 秒），支持多账号；自动捕获账号 CK 与邀请码，允许绑定邀请人时自动回填；被风控的账号会自动切直连重试。打开 PingMe「我的」页等待余额加载即可获取 CK
 #!author = TG@ZenMoFiShi（Loon 适配）
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/ee/7a/87/ee7a8741-3d75-66f4-009c-14e0ab30475b/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg
 #!date = 2026-12-28
 #!tag = 签到,PingMe
 #!type = normal
@@ -18,8 +19,7 @@
 # 2. 打开 PingMe「我的」页等待余额加载，收到「CK 已获取」即捕获完成
 #    （多账号逐个登录打开一次即可）；
 # 3. 之后每天 08:25 自动签到 + 5 次视频奖励，约需 2 分钟以上；
-# 4. 想立刻试一次，可在插件详情里手动运行「PingMe手动签到」；
-# 5. 出口策略参数留空走默认路由，也可填策略组名或 DIRECT 直连。
+# 4. 出口策略参数留空走默认路由，也可填策略组名或 DIRECT 直连。
 # ============================================
 
 [Argument]
@@ -29,7 +29,6 @@ policy = input,"",tag=出口策略（留空默认路由，填 DIRECT 直连或�
 http-request ^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/PingMe_CheckIn.js,requires-body=false,timeout=10,tag=PingMe CK捕获
 http-response ^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/PingMe_CheckIn.js,requires-body=true,timeout=10,tag=PingMe邀请码捕获
 cron "25 8 * * *" script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/PingMe_CheckIn.js,argument={policy},timeout=600,tag=PingMe签到与5次视频
-generic script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/PingMe_CheckIn.js,argument={policy},timeout=600,tag=PingMe手动签到
 
 [MitM]
 hostname = api.pingmeapp.net

@@ -9,7 +9,6 @@
 - http-response 捕获小程序登录返回的 token
 - http-request 捕获 webapi.qmai.cn 请求头里的 Qm-User-Token（需 MitM）
 - cron 每天 08:25、12:25、20:25 自动签到并校验 CK
-- generic 可在插件里手动运行签到
 原 QX 版：https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/mlnb.js
 Loon 适配：存储、通知、HTTP 请求已换成 Loon 对应 API，签到逻辑与原版一致。
 */

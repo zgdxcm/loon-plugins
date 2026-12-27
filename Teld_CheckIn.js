@@ -8,7 +8,6 @@
 由 Teld_CheckIn.lpx 引用本脚本：
 - http-request 捕获 sgi.teld.cn / sgi.teld.cc 的 Cookie 登录态（需 MitM）
 - cron 每天 08:25 自动签到并刷新 CK
-- generic 可在插件里手动运行签到
 原 QX 版：https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/teld.js
 Loon 适配：存储、通知、HTTP 请求已换成 Loon 对应 API，签到逻辑与原版一致。
 */

@@ -18,7 +18,7 @@ https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Telegram_Media_Pro.lp
 
 ### 特来电签到与CK自动刷新
 
-特来电小程序每日签到，自动捕获并刷新登录态（原作者 TG@ZenMoFiShi，QX 版改 Loon 版）。导入后先在小程序「我的 → 签到」选好奖品并开始打卡，再进入签到页一次完成 CK 捕获，之后每天 08:25 自动签到；插件详情里也可手动运行签到。需要 MitM 开启且证书已信任。
+特来电小程序每日签到，自动捕获并刷新登录态（原作者 TG@ZenMoFiShi，QX 版改 Loon 版）。导入后先在小程序「我的 → 签到」选好奖品并开始打卡，再进入签到页一次完成 CK 捕获，之后每天 08:25 自动签到。需要 MitM 开启且证书已信任。
 
 导入链接：
 
@@ -28,7 +28,7 @@ https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Teld_CheckIn.lpx
 
 ### 茉莉奶白
 
-茉莉奶白小程序每日自动签到，天数阶梯奖励自动发放并核对进度，活动 ID 按月自动获取，登录态自动捕获与刷新（原作者 TG@ZenMoFiShi，QX 版改 Loon 版）。导入后打开小程序一次完成 CK 捕获，之后每天 08:25、12:25、20:25 自动签到并校验 CK；插件详情里也可手动运行签到。需要 MitM 开启且证书已信任。
+茉莉奶白小程序每日自动签到，天数阶梯奖励自动发放并核对进度，活动 ID 按月自动获取，登录态自动捕获与刷新（原作者 TG@ZenMoFiShi，QX 版改 Loon 版）。导入后打开小程序一次完成 CK 捕获，之后每天 08:25、12:25、20:25 自动签到并校验 CK。需要 MitM 开启且证书已信任。
 
 导入链接：
 
@@ -38,7 +38,7 @@ https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Mlnb_CheckIn.lpx
 
 ### 中国移动签到
 
-中国移动「签到有礼」每日自动签到并领取可领奖励，自动捕获活动 CK、App 登录凭证与自动登录模板，CK 失效时自动刷新（原作者 TG@ZenMoFiShi，QX 版改 Loon 版）。导入后打开中国移动 App → 我的 → 签到有礼，进入签到页一次完成 CK 捕获，之后每天 08:05 自动签到；插件详情里也可手动运行签到。需要 MitM 开启且证书已信任。
+中国移动「签到有礼」每日自动签到并领取可领奖励，自动捕获活动 CK、App 登录凭证与自动登录模板，CK 失效时自动刷新（原作者 TG@ZenMoFiShi，QX 版改 Loon 版）。导入后打开中国移动 App → 我的 → 签到有礼，进入签到页一次完成 CK 捕获，之后每天 08:05 自动签到。需要 MitM 开启且证书已信任。
 
 导入链接：
 
@@ -48,7 +48,7 @@ https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign.lpx
 
 ### WeTalk 每日签到与视频奖励
 
-WeTalk 每日自动签到 + 5 次视频奖励，支持多账号，自动捕获 CK 与邀请码，被风控的账号自动切直连（原作者 TG@ZenMoFiShi，QX 版改 Loon 版）。导入后打开 WeTalk「我的」页等待余额加载完成 CK 捕获，之后每天 08:55 自动执行；插件参数可填出口策略组名或 DIRECT，留空走默认路由；插件详情里也可手动运行。需要 MitM 开启且证书已信任。
+WeTalk 每日自动签到 + 5 次视频奖励，支持多账号，自动捕获 CK 与邀请码，被风控的账号自动切直连（原作者 TG@ZenMoFiShi，QX 版改 Loon 版）。导入后打开 WeTalk「我的」页等待余额加载完成 CK 捕获，之后每天 08:55 自动执行；插件参数可填出口策略组名或 DIRECT，留空走默认路由。需要 MitM 开启且证书已信任。
 
 导入链接：
 
@@ -58,7 +58,7 @@ https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/WeTalk_CheckIn.lpx
 
 ### PingMe 每日签到与视频奖励
 
-PingMe 每日自动签到 + 5 次视频奖励，支持多账号，自动捕获 CK 与邀请码，被风控的账号自动切直连（原作者 TG@ZenMoFiShi，QX 版改 Loon 版）。导入后打开 PingMe「我的」页等待余额加载完成 CK 捕获，之后每天 08:25 自动执行；插件参数可填出口策略组名或 DIRECT，留空走默认路由；插件详情里也可手动运行。需要 MitM 开启且证书已信任。
+PingMe 每日自动签到 + 5 次视频奖励，支持多账号，自动捕获 CK 与邀请码，被风控的账号自动切直连（原作者 TG@ZenMoFiShi，QX 版改 Loon 版）。导入后打开 PingMe「我的」页等待余额加载完成 CK 捕获，之后每天 08:25 自动执行；插件参数可填出口策略组名或 DIRECT，留空走默认路由。需要 MitM 开启且证书已信任。
 
 导入链接：
 

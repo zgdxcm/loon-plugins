@@ -9,7 +9,6 @@
 - http-response 捕获活动页 Set-Cookie、appTokenLogin 与 autoLogin 的登录凭证
 - http-request 捕获 appTokenLogin 请求体与 autoLogin 自动登录模板（需 MitM）
 - cron 每天 08:05 自动签到，CK 失效时用自动登录模板刷新
-- generic 可在插件里手动运行签到
 原 QX 版：https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/cmcc_sign.js
 Loon 适配：存储、通知、HTTP 请求已换成 Loon 对应 API（请求不自动跟随重定向、不自动管理 Cookie，与原版手动处理一致），签到逻辑与原版一致。
 */
@@ -253,7 +252,7 @@ function cmccCaptureNotify(detail) {
     if (st.ckNotifyAt && now - Number(st.ckNotifyAt) < 120000) return;
     st.ckNotifyAt = now;
     cmccSave(st);
-    cmccNotify("CK 已获取", detail || "之后会自动签到，也可先手动运行任务「中国移动签到」");
+    cmccNotify("CK 已获取", detail || "之后每天会自动签到");
 }
 
 function cmccSleep(ms) {
