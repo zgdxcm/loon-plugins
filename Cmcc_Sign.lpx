@@ -1,0 +1,35 @@
+#!name = 中国移动签到
+#!desc = 中国移动「签到有礼」每日自动签到并领取可领奖励；自动捕获活动 CK、App 登录凭证与自动登录模板，CK 失效时自动刷新（打开中国移动 App → 我的 → 签到有礼，进入签到页一次即可自动获取）
+#!author = TG@ZenMoFiShi（Loon 适配）
+#!date = 2026-12-28
+#!tag = 签到,中国移动
+#!type = normal
+
+# ============================================
+# Loon 插件版说明
+# 原稿是 Quantumult X 版（rewrite_local + task_local），
+# 这里改成 Loon 的 [Script] + [MitM]，脚本本体 Cmcc_Sign.js
+# 已把存储、通知、HTTP 请求换成 Loon 对应 API，签到逻辑不变。
+# 定时请求不自动跟随重定向、不自动管理 Cookie，
+# 与原版手动处理 Set-Cookie 的方式保持一致。
+#
+# 使用方法：
+# 1. 导入本插件，确保 MitM 已开启且证书已信任；
+# 2. 打开中国移动 App → 我的 → 签到有礼，进入签到页一次，
+#    收到「CK 已获取」通知即捕获完成；
+# 3. 之后每天 08:05 自动签到，CK 失效会自动刷新；
+# 4. 想立刻试一次，可在插件详情里手动运行「中国移动手动签到」。
+# ============================================
+
+[Script]
+http-request ^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/ script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign.js,requires-body=false,timeout=10,tag=中国移动活动CK捕获
+http-response ^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/ script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign.js,requires-body=false,timeout=10,tag=中国移动活动页捕获
+http-request ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign.js,requires-body=true,timeout=10,tag=中国移动登录请求捕获
+http-response ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign.js,requires-body=true,timeout=10,tag=中国移动登录响应捕获
+http-request ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign.js,requires-body=true,timeout=10,tag=中国移动自动登录模板捕获
+http-response ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign.js,requires-body=true,timeout=10,tag=中国移动自动登录响应捕获
+cron "5 8 * * *" script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign.js,timeout=180,tag=中国移动签到
+generic script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign.js,timeout=180,tag=中国移动手动签到
+
+[MitM]
+hostname = wx.10086.cn, client.app.coc.10086.cn

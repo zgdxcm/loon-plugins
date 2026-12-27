@@ -35,3 +35,13 @@ https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Teld_CheckIn.lpx
 ```
 https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Mlnb_CheckIn.lpx
 ```
+
+### 中国移动签到
+
+中国移动「签到有礼」每日自动签到并领取可领奖励，自动捕获活动 CK、App 登录凭证与自动登录模板，CK 失效时自动刷新（原作者 TG@ZenMoFiShi，QX 版改 Loon 版）。导入后打开中国移动 App → 我的 → 签到有礼，进入签到页一次完成 CK 捕获，之后每天 08:05 自动签到；插件详情里也可手动运行签到。需要 MitM 开启且证书已信任。
+
+导入链接：
+
+```
+https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign.lpx
+```
