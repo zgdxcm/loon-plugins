@@ -65,3 +65,13 @@ PingMe 每日自动签到 + 5 次视频奖励，支持多账号，自动捕获 C
 ```
 https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/PingMe_CheckIn.lpx
 ```
+
+### PingMe&WeTalk（整合版）
+
+PingMe 与 WeTalk 签到整合为一个插件：两个任务开关、两个 token 捕获开关（默认关，抓 CK 时打开）、各自的定时（默认 PM 每天 08:00/20:00、WT 每天 08:30/20:30，可在插件设置里改），出口走插件 PROXY 策略导入时自选。脚本与单独版共用，已用单独版抓过 CK 的不用重新抓；不要与单独版同时启用，避免重复定时。需要 MitM 开启且证书已信任。
+
+导入链接：
+
+```
+https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/PingMe_WeTalk.lpx
+```
