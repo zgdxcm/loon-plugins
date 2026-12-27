@@ -6,9 +6,6 @@ var flag = false;
 var rename = "";
 var sort = "";
 var exc = "";
-var ua = false;
-var userAgent = "";
-var noCache = false;
 var importNodes = "";
 var tlsProfile = "";
 var importItemsCache = null;
@@ -20,7 +17,6 @@ var processStartupLogged = false;
 var processIsRetry = false;
 function describeConfig() {
   var parts = [];
-  if (ua) parts.push("自定义 UA");
   if (emoji) parts.push("去除 Emoji");
   if (flag) parts.push("添加旗帜");
   if (rename) parts.push("文本替换=" + rename);
@@ -2107,44 +2103,9 @@ function looksLikeNodeResource(text) {
   }
   return false;
 }
-function refetchWithUserAgent() {
-  if (typeof $httpClient === "undefined" || !$httpClient) {
-    console.log("[解析器][请求] 环境不支持自定义 UA 拉取，结果=回退原订阅");
-    finish(typeof $resource !== "undefined" ? $resource : "");
-    return;
-  }
-  if (typeof $resourceUrl === "undefined" || !$resourceUrl) {
-    console.log("[解析器][请求] 缺少资源地址，结果=回退原订阅");
-    finish(typeof $resource !== "undefined" ? $resource : "");
-    return;
-  }
-  var headers = { "User-Agent": userAgent };
-  if (noCache) headers["Cache-Control"] = "no-cache";
-  var req = {
-    url: String($resourceUrl),
-    headers: headers
-  };
-  console.log("[解析器][请求] 使用自定义 UA 拉取，UA=" + userAgent);
-  $httpClient.get(req, function(error, response, data) {
-    var status = response && response.status !== undefined ? Number(response.status) : null;
-    var badStatus = status !== null && (!isFinite(status) || status < 200 || status >= 300);
-    if (error || !data || badStatus) {
-      console.log("[解析器][请求] 拉取失败" + (badStatus ? "，HTTP状态=" + status : "") + "，结果=回退原订阅");
-      finish(typeof $resource !== "undefined" ? $resource : "");
-      return;
-    }
-    if (!looksLikeNodeResource(data)) {
-      console.log("[解析器][请求] 响应内容未确认是订阅资源，结果=回退原订阅");
-      finish(typeof $resource !== "undefined" ? $resource : "");
-      return;
-    }
-    console.log("[解析器][请求] 拉取成功，HTTP状态=" + (status === null ? "未知" : status));
-    finish(data, true);
-  });
-}
 var typeName = { 0: "config", 1: "nodes", 2: "rules", 3: "rewrites", 4: "scripts", 5: "plugin" };
 
-function finish(content, fromUserAgent) {
+function finish(content) {
   logStartupOnce();
   processResultMeta = { nodeCount: 0, subCount: 0, reason: "", excluded: 0 };
   importExcluded = 0;
@@ -2158,22 +2119,6 @@ function finish(content, fromUserAgent) {
       importAdded = leftover.length;
       processResultMeta.nodeCount += importAdded;
     }
-  }
-  if (type === 1 && fromUserAgent && processResultMeta.subCount === 0) {
-    console.log("[解析器][回退] 自定义 UA 响应未产出节点，原因=" + (processResultMeta.reason || "no-nodes") +
-      "，开始处理 Loon 原始订阅");
-    processResultMeta = { nodeCount: 0, subCount: 0, reason: "", excluded: 0 };
-    importMerged = false;
-    processIsRetry = true;
-    result = processResource(typeof $resource !== "undefined" ? $resource : "");
-    if (!importMerged) {
-      var rest = sortItemsByName(takeImportItems());
-      if (rest.length) {
-        result = appendPlainLines(result, rest);
-        processResultMeta.nodeCount += rest.length;
-      }
-    }
-    processIsRetry = false;
   }
   if (type === 1) uriConvertFlush();
   var tail = logJoin([
@@ -2741,9 +2686,6 @@ function buildUriItem(rawLine, forcedProfile) {
     if (arg.rename !== undefined) rename = str(arg.rename);
     if (arg.sort !== undefined) sort = str(arg.sort);
     if (arg.exc !== undefined) exc = str(arg.exc);
-    if (arg.ua !== undefined) ua = bool(arg.ua);
-    if (arg.userAgent !== undefined) userAgent = str(arg.userAgent);
-    if (arg.noCache !== undefined) noCache = bool(arg.noCache);
     if (arg.importNodes !== undefined) importNodes = str(arg.importNodes);
     if (arg.tlsProfile !== undefined) tlsProfile = str(arg.tlsProfile);
   }
@@ -2751,6 +2693,5 @@ function buildUriItem(rawLine, forcedProfile) {
   parseSort();
   parseExclude();
   logStartupOnce();
-  if (ua && type === 1) refetchWithUserAgent();
-  else finish(typeof $resource !== "undefined" ? $resource : "");
+  finish(typeof $resource !== "undefined" ? $resource : "");
 })();
