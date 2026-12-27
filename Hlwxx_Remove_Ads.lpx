@@ -1,0 +1,44 @@
+#!name = 黑料不打烊净化
+#!desc = heiliao.com 2026-12 改版适配：关闭 SSP 广告层与广告 SDK，清空 PGX 信息流/详情页/悬浮轮播广告，关闭底部弹窗与首页广告弹窗，隐藏「添加到主屏幕」横幅，清空播放器前后贴与暂停广告，关闭双旦悬浮/弹窗，去除底部FAQ与官方入口文案及文章页官网入口推荐块，屏蔽统计与广告埋点
+#!author = TG@ZenMoFiShi（Loon 适配）
+#!icon = https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/author/ZenMoFeiShi.png
+#!date = 2026-12-28
+#!tag = 去广告,黑料不打烊
+#!type = normal
+
+# ============================================
+# Loon 插件版说明
+# 原稿是 Quantumult X 重写（hlwxx_remove_ads.snippet，2026-12-24 版），
+# 这里改成 Loon 的 [Rewrite] + [Script] + [MitM]：
+# - request-header 改 Accept-Encoding 为 identity -> header-replace
+# - script-response-body -> http-response 脚本 Hlwxx_Remove_Ads.js
+#   （脚本本体与原版一致，仅 $request/$response/$done，Loon 直接兼容）
+# - reject / reject-dict 原样保留
+# 使用：导入后确保 MitM 已开启且证书已信任，刷新页面即可。
+# ============================================
+
+[Rewrite]
+^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|api\/shuangdan\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$ header-replace Accept-Encoding identity
+^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed) header-replace Accept-Encoding identity
+^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico) header-replace Accept-Encoding identity
+^https?:\/\/(?:www\.)?97baoliao\.com\/storage\/static\/popup-feed\.json(?:\?.*)?$ reject-dict
+^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/plugins\/AiSuite\/assets\/js\/adfloat\.js(?:\?.*)?$ reject
+^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/themes\/Mirages\/js\/7\.10\.0\/bottom_ad_poll\.js(?:\?.*)?$ reject
+^https?:\/\/api-ad\d+\.adsdk\d+\.cc reject-dict
+^https?:\/\/api-dc2?-prod-\d+\.cyou\/api\/eventTracking reject-dict
+^https?:\/\/stats\.kwvprfcr\.xyz reject
+^https?:\/\/mc\.yandex\.ru reject
+^https?:\/\/api1\.cghhqca\.cc\/api\/eventTracking reject-dict
+^https?:\/\/api\.shuifeng\.cc\/api\/eventTracking reject-dict
+^https?:\/\/ads\.zyudkkup\.com\/api\/eventTracking reject-dict
+^https?:\/\/static\.cloudflareinsights\.com\/beacon reject
+^https?:\/\/(?:www\.)?googletagmanager\.com\/(?:gtag\/js|gtm\.js)(?:\?.*)?$ reject
+^https?:\/\/(?:www\.)?google-analytics\.com\/ reject
+
+[Script]
+http-response ^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|api\/shuangdan\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$ script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Hlwxx_Remove_Ads.js,requires-body=true,timeout=10,tag=黑料不打烊净化1
+http-response ^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed) script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Hlwxx_Remove_Ads.js,requires-body=true,timeout=10,tag=黑料不打烊净化2
+http-response ^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico) script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Hlwxx_Remove_Ads.js,requires-body=true,timeout=10,tag=黑料不打烊净化3
+
+[MitM]
+hostname = *heiliao*, *hlwxx*, *hlwj*, *hlcx*, *97baoliao*, *.adsdk2.cc, *.adsdk3.cc, *.adsdk4.cc, api-dc-prod-001.cyou, api-dc-prod-002.cyou, api-dc2-prod-01.cyou, api-dc2-prod-02.cyou, stats.kwvprfcr.xyz, mc.yandex.ru, api1.cghhqca.cc, api.shuifeng.cc, ads.zyudkkup.com, static.cloudflareinsights.com, *.googletagmanager.com, *.google-analytics.com

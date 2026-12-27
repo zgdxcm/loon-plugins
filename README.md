@@ -85,3 +85,13 @@ NodeSeek 论坛每日自动签到领鸡腿，默认固定 5 个、插件设置�
 ```
 https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/NodeSeek_CheckIn.lpx
 ```
+
+### 黑料不打烊净化
+
+黑料不打烊（heiliao / hlwxx / hlcx / hlwj / 97baoliao）去广告（原作者 TG@ZenMoFiShi，QX 重写改 Loon 插件）：关闭 SSP 广告层与广告 SDK，清空信息流/详情页/悬浮轮播广告与弹窗，清空播放器前后贴与暂停广告，屏蔽统计与广告埋点。需要 MitM 开启且证书已信任。
+
+导入链接：
+
+```
+https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Hlwxx_Remove_Ads.lpx
+```
