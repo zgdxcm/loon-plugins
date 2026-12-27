@@ -67,7 +67,7 @@ if (isGetHeader) {
   }
 } else {
   (async () => {
-  // 🔹 读取已保存指定 headers，重放签到请求：https://www.nodeseek.com/api/attendance?random=true
+  // 🔹 读取已保存指定 headers，重放签到请求：https://www.nodeseek.com/api/attendance?random=true/false（插件开关控制，默认固定 5 鸡腿）
   const raw = $persistentStore.read(NS_HEADER_KEY);
   if (!raw) {
     $notification.post("NS签到结果", "无法签到", "本地没有已保存的请求头，请先抓包访问一次 个人页面。");
@@ -85,7 +85,8 @@ if (isGetHeader) {
     return;
   }
 
-  const url = `https://www.nodeseek.com/api/attendance?random=true`;
+  const nsRandom = typeof $argument !== "undefined" && $argument && $argument.nsRandom === true;
+  const url = `https://www.nodeseek.com/api/attendance?random=${nsRandom ? "true" : "false"}`;
   const method = `POST`;
 
   const headers = {
