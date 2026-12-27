@@ -45,3 +45,13 @@ https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Mlnb_CheckIn.lpx
 ```
 https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign.lpx
 ```
+
+### WeTalk 每日签到与视频奖励
+
+WeTalk 每日自动签到 + 5 次视频奖励，支持多账号，自动捕获 CK 与邀请码，被风控的账号自动切直连（原作者 TG@ZenMoFiShi，QX 版改 Loon 版）。导入后打开 WeTalk「我的」页等待余额加载完成 CK 捕获，之后每天 08:55 自动执行；插件参数可填出口策略组名或 DIRECT，留空走默认路由；插件详情里也可手动运行。需要 MitM 开启且证书已信任。
+
+导入链接：
+
+```
+https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/WeTalk_CheckIn.lpx
+```
