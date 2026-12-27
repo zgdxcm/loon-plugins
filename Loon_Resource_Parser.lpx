@@ -21,7 +21,7 @@ emoji = switch,false,tag=去除 Emoji,desc=去除节点名称中的 Emoji 和旗
 ntf = switch,false,tag=解析通知,desc=解析完成后通知节点数量与排除数量 默认静默
 cnt = switch,false,tag=节点明细,desc=通知列出保留节点的完整配置 优先于解析通知设置
 info = switch,false,tag=订阅流量,desc=在通知中显示有效流量数据 可并入解析通知 无流量响应头时自动读取信息节点
-flow = input,"",tag=手填流量,desc=无流量响应头且无信息节点时使用 可填到期日或 到期日:总量:已用量（GB）例如 2027-06-01:100:20.5
+flow = input,"",tag=手填流量,desc=手动添加显示在订阅名称下面的日期和流量 可填到期日或 到期日:总量:已用量（GB）例如 2027-06-01:100:20.5
 userAgent = input,"Shadowrocket/3308 CFNetwork/3886.100.1 Darwin/27.0.0 iPhone18,1",tag=User-Agent,desc=仅在自定义 UA 开关开启时生效 可用预输入的 Shadowrocket 或者 clash.meta/1.19.31 或者专用客户端（未加密订阅）的User-Agent
 noCache = switch,false,tag=禁用缓存,desc=如果自定义UA获取不到节点可以开启试试一般用不到
 ua = switch,false,tag=自定义 UA,desc=开启后使用自定义的 User-Agent 出现解析异常会回退

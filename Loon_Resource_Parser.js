@@ -2240,6 +2240,52 @@ function trafficFromFlow() {
   }
   return out.join("，");
 }
+
+function buildFinfo(rawContent) {
+  // 手填流量优先：到期日 或 到期日:总量:已用量（GB），显示在订阅名称下面
+  var f = str(flow).trim();
+  if (f) {
+    var parts = f.split(/[:：]/).map(function (x) { return x.trim(); }).filter(Boolean);
+    var ts = Date.parse(parts[0].replace(/\//g, "-")) / 1000;
+    var totalGB = Number(parts[1] || 0), usedGB = Number(parts[2] || 0);
+    if (isFinite(ts)) {
+      var finfo = { expire_date: Math.floor(ts) };
+      if (totalGB > 0) {
+        finfo.bytes_used = Math.round(usedGB * 1073741824);
+        finfo.bytes_remaining = Math.max(0, Math.round((totalGB - usedGB) * 1073741824));
+      }
+      return finfo;
+    }
+  }
+  if (!info) return null;
+  if (subUserinfo) {
+    var kv = {};
+    var segs = subUserinfo.split(";");
+    for (var i = 0; i < segs.length; i++) {
+      var m = segs[i].match(/^\s*([A-Za-z]+)\s*=\s*([0-9.eE+-]+)\s*$/);
+      if (m) kv[m[1].toLowerCase()] = Number(m[2]);
+    }
+    var used = (kv.upload || 0) + (kv.download || 0);
+    var out = {};
+    if (kv.total) { out.bytes_used = Math.round(used); out.bytes_remaining = Math.max(0, Math.round(kv.total - used)); }
+    if (kv.expire) out.expire_date = Math.floor(kv.expire);
+    if (Object.keys(out).length) return out;
+  }
+  var text = trafficFromInfoNodes(rawContent);
+  if (text) {
+    var out2 = {};
+    var rm = text.match(/剩余[^0-9]*([0-9.]+)\s*(GB|TB|MB)/i);
+    if (rm) {
+      var mult = { MB: 1048576, GB: 1073741824, TB: 1099511627776 }[rm[2].toUpperCase()];
+      out2.bytes_remaining = Math.round(Number(rm[1]) * mult);
+      out2.bytes_used = 0;
+    }
+    var dm = text.match(/(20\d{2})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+    if (dm) out2.expire_date = Math.floor(new Date(Number(dm[1]), Number(dm[2]) - 1, Number(dm[3])).getTime() / 1000);
+    if (Object.keys(out2).length) return out2;
+  }
+  return null;
+}
 function notifyResult(result, rawContent) {
   try {
     if (type !== 1 || !(ntf || cnt || info)) return;
@@ -2308,7 +2354,9 @@ function finish(content, fromUserAgent) {
     "，耗时=" + (Date.now() - processStartedAt) + "ms");
   if (type === 1) console.log("[解析器][提示] Loon 会自动排除流量信息等节点，数量有出入属正常");
   notifyResult(result, content);
-  $done(result);
+  var finfo = type === 1 ? buildFinfo(content) : null;
+  if (finfo && Object.keys(finfo).length) $done({ content: result, info: finfo });
+  else $done(result);
 }
 var uriConvertStats = { converted: 0, kept: 0, reasons: {} };
 function uriConvertReset() {
