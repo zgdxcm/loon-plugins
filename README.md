@@ -25,3 +25,13 @@ https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Telegram_Media_Pro.lp
 ```
 https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Teld_CheckIn.lpx
 ```
+
+### 茉莉奶白
+
+茉莉奶白小程序每日自动签到，天数阶梯奖励自动发放并核对进度，活动 ID 按月自动获取，登录态自动捕获与刷新（原作者 TG@ZenMoFiShi，QX 版改 Loon 版）。导入后打开小程序一次完成 CK 捕获，之后每天 08:25、12:25、20:25 自动签到并校验 CK；插件详情里也可手动运行签到。需要 MitM 开启且证书已信任。
+
+导入链接：
+
+```
+https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Mlnb_CheckIn.lpx
+```
