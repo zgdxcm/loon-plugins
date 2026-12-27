@@ -75,3 +75,13 @@ PingMe 与 WeTalk 签到整合为一个插件：两个任务开关、两个 toke
 ```
 https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/PingMe_WeTalk.lpx
 ```
+
+### NS论坛签到
+
+NodeSeek 论坛每日自动签到领鸡腿（原作者 怎么肥事，QX 版改 Loon 版）。导入时 PROXY 策略选能通论坛的策略组，登录论坛点击个人头像进入信息页面完成请求头捕获，之后每天 08:00 自动签到，定时可在插件设置里改；存储 key 与原订阅脚本相同，已抓过的不用重抓；不要与原订阅脚本同时启用。需要 MitM 开启且证书已信任。
+
+导入链接：
+
+```
+https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/NodeSeek_CheckIn.lpx
+```

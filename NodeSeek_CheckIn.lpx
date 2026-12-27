@@ -1,0 +1,38 @@
+#!name = NS论坛签到
+#!desc = NodeSeek 论坛每日自动签到领鸡腿：点击个人头像进入信息页面自动捕获签到请求头（含 Cookie），之后每天 08:00 自动签到，定时可在插件设置里改；出口走插件 PROXY 策略
+#!author = 怎么肥事（Loon 适配）
+#!icon = https://www.nodeseek.com/static/image/favicon/android-chrome-512x512.png
+#!date = 2026-12-28
+#!tag = 签到,NodeSeek
+#!type = normal
+
+# ============================================
+# Loon 插件版说明
+# 原稿是 Quantumult X 版（rewrite_local + task_local），
+# 这里改成 Loon 的 [Script] + [MitM]，脚本本体 NodeSeek_CheckIn.js
+# 已把存储、通知、HTTP 请求换成 Loon 对应 API，签到逻辑不变；
+# 请求超时放宽到 30 秒，捕获时不再把含 Cookie 的请求头打印到日志。
+# 存储 key 与原版相同（NS_NodeseekHeaders），
+# 已用原订阅脚本抓过请求头的可直接沿用，不用重新抓。
+#
+# 使用方法：
+# 1. 导入本插件，PROXY 策略选能通论坛的策略组，
+#    确保 MitM 已开启且证书已信任；
+# 2. 登录 NodeSeek，点击个人头像进入信息页面，
+#    收到「NS Headers 获取成功」即捕获完成；
+# 3. 之后每天 08:00 自动签到（NS定时参数可改）；
+# 4. 不要与原订阅脚本同时启用，避免重复签到、重复通知。
+# ============================================
+
+[Argument]
+nsCron = input,"0 8 * * *",tag=NS定时
+
+[Rule]
+DOMAIN,www.nodeseek.com,PROXY
+
+[Script]
+http-request ^https:\/\/www\.nodeseek\.com\/api\/account\/getInfo\/\d+\?readme=1$ script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/NodeSeek_CheckIn.js,requires-body=false,timeout=10,tag=NS请求头捕获
+cron {nsCron} script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/NodeSeek_CheckIn.js,timeout=120,tag=NS🍗签到
+
+[MitM]
+hostname = www.nodeseek.com
