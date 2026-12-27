@@ -1,5 +1,5 @@
 #!name=Loon资源解析器
-#!desc=主要用于 Loon 标准订阅，对 URI、Base64 URI 及 Clash/Mihomo YAML 订阅提供支持可能效果会有差异。可设置前后缀、添加旗帜（按名称关键词，台湾为🇨🇳）、解析通知/节点明细/订阅流量、去除 Emoji、文本替换、关键词排序、关键词排除节点、自定义 UA 拉取、TLS ClientHello 指纹修改。支持逐行导入节点与订阅合并后统一处理。不适用于加密订阅，拉取失败或无法处理时回退原订阅，🎈请到订阅管理界面配置解析器。
+#!desc=主要用于 Loon 标准订阅，对 URI、Base64 URI 及 Clash/Mihomo YAML 订阅提供支持可能效果会有差异。可设置前后缀、添加旗帜（按名称关键词，台湾为🇨🇳）、去除 Emoji、文本替换、关键词排序、关键词排除节点、自定义 UA 拉取、TLS ClientHello 指纹修改。支持逐行导入节点与订阅合并后统一处理。不适用于加密订阅，拉取失败或无法处理时回退原订阅，🎈请到订阅管理界面配置解析器。
 #!author=mc2u[https://github.com/mc2u],吃白饭的大肥鱼[https://www.deepseek.com]（旗帜功能修改）
 #!tag=解析器,节点,订阅
 #!system=
@@ -18,9 +18,6 @@ sort = input,"",tag=节点排序,desc=按关键词先后顺序排序 使用英�
 exc = input,"",tag=排除节点,desc=按关键词排除订阅节点 名称含任一关键词即丢弃 使用英文逗号分隔例如 官网,0.1倍,20倍 对导入节点同样生效
 flag = switch,true,tag=添加旗帜,desc=按节点名称中的国家/地区关键词在名称开头添加旗帜 台湾使用🇨🇳 已有旗帜会替换为匹配结果 识别不到则不加
 emoji = switch,false,tag=去除 Emoji,desc=去除节点名称中的 Emoji 和旗帜 不影响自定义添加的 Emoji
-ntf = switch,false,tag=解析通知,desc=解析完成后通知节点数量与排除数量 默认静默
-cnt = switch,false,tag=节点明细,desc=通知列出保留节点的完整配置 优先于解析通知设置
-info = switch,false,tag=订阅流量,desc=在通知中显示有效流量数据 可并入解析通知 无流量响应头时自动读取信息节点
 userAgent = input,"Shadowrocket/3308 CFNetwork/3886.100.1 Darwin/27.0.0 iPhone18,1",tag=User-Agent,desc=仅在自定义 UA 开关开启时生效 可用预输入的 Shadowrocket 或者 clash.meta/1.19.31 或者专用客户端（未加密订阅）的User-Agent
 noCache = switch,false,tag=禁用缓存,desc=如果自定义UA获取不到节点可以开启试试一般用不到
 ua = switch,false,tag=自定义 UA,desc=开启后使用自定义的 User-Agent 出现解析异常会回退
@@ -29,4 +26,4 @@ tlsProfile = select,"不处理","global","default","safari-ios18","safari-ios-26
 timeout = select,"30","60","120","300",tag=超时配置,desc=设置解析器超时时间默认 30 秒
 
 [Script]
-generic then script("https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Loon_Resource_Parser.js", {${pre}, ${suf}, ${flag}, ${emoji}, ${ntf}, ${cnt}, ${info}, ${rename}, ${sort}, ${exc}, ${ua}, ${userAgent}, ${noCache}, ${importNodes}, ${tlsProfile}}) with tag="资源解析器", img_url="https://raw.githubusercontent.com/Loon0x00/Loon0x00.github.io/main/static/img/loon.png", timeout=${timeout}
+generic then script("https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Loon_Resource_Parser.js", {${pre}, ${suf}, ${flag}, ${emoji}, ${rename}, ${sort}, ${exc}, ${ua}, ${userAgent}, ${noCache}, ${importNodes}, ${tlsProfile}}) with tag="资源解析器", img_url="https://raw.githubusercontent.com/Loon0x00/Loon0x00.github.io/main/static/img/loon.png", timeout=${timeout}

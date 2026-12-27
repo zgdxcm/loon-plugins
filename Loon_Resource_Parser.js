@@ -3,10 +3,6 @@ var pre = "";
 var suf = "";
 var emoji = false;
 var flag = false;
-var ntf = false;
-var cnt = false;
-var info = false;
-var subUserinfo = "";
 var rename = "";
 var sort = "";
 var exc = "";
@@ -27,9 +23,6 @@ function describeConfig() {
   if (ua) parts.push("自定义 UA");
   if (emoji) parts.push("去除 Emoji");
   if (flag) parts.push("添加旗帜");
-  if (ntf) parts.push("解析通知");
-  if (cnt) parts.push("节点明细");
-  if (info) parts.push("订阅流量");
   if (rename) parts.push("文本替换=" + rename);
   if (pre) parts.push("节点前缀=" + pre);
   if (suf) parts.push("节点后缀=" + suf);
@@ -2133,11 +2126,6 @@ function refetchWithUserAgent() {
   };
   console.log("[解析器][请求] 使用自定义 UA 拉取，UA=" + userAgent);
   $httpClient.get(req, function(error, response, data) {
-    if (response && response.headers) {
-      for (var hk in response.headers) {
-        if (String(hk).toLowerCase() === "subscription-userinfo") subUserinfo = String(response.headers[hk]);
-      }
-    }
     var status = response && response.status !== undefined ? Number(response.status) : null;
     var badStatus = status !== null && (!isFinite(status) || status < 200 || status >= 300);
     if (error || !data || badStatus) {
@@ -2156,92 +2144,6 @@ function refetchWithUserAgent() {
 }
 var typeName = { 0: "config", 1: "nodes", 2: "rules", 3: "rewrites", 4: "scripts", 5: "plugin" };
 
-// 通知与流量（类似 QX 资源解析器）：解析通知 ntf / 节点明细 cnt / 订阅流量 info / 手填流量 flow
-function fmtGB(bytes) {
-  var gb = Number(bytes) / 1073741824;
-  if (!isFinite(gb)) return "?";
-  return (Math.round(gb * 100) / 100) + " GB";
-}
-function fmtExpire(ts) {
-  var d = new Date(Number(ts) * 1000);
-  if (isNaN(d.getTime())) return "?";
-  function pad(x) { return (x < 10 ? "0" : "") + x; }
-  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
-}
-function trafficFromHeader() {
-  if (!subUserinfo) return "";
-  var kv = {};
-  var parts = subUserinfo.split(";");
-  for (var i = 0; i < parts.length; i++) {
-    var m = parts[i].match(/^\s*([A-Za-z]+)\s*=\s*([0-9.eE+-]+)\s*$/);
-    if (m) kv[m[1].toLowerCase()] = Number(m[2]);
-  }
-  var out = [];
-  var used = (kv.upload || 0) + (kv.download || 0);
-  if (kv.total) {
-    out.push("已用 " + fmtGB(used) + " / 总量 " + fmtGB(kv.total) + "，剩余 " + fmtGB(Math.max(kv.total - used, 0)));
-  } else if (used) {
-    out.push("已用 " + fmtGB(used));
-  }
-  if (kv.expire) out.push("到期 " + fmtExpire(kv.expire));
-  return out.join("，");
-}
-function trafficFromInfoNodes(rawContent) {
-  var text = normalizeText(rawContent);
-  var trimmed = text.trim();
-  if (looksLikeBase64(trimmed)) {
-    var decoded = base64DecodeUnicode(trimmed);
-    if (decoded) text = decoded;
-  }
-  var hits = [];
-  var lines = text.split("\n");
-  for (var i = 0; i < lines.length && hits.length < 6; i++) {
-    var line = lines[i].trim();
-    if (!line) continue;
-    var name = "";
-    var hi = line.lastIndexOf("#");
-    if (hi >= 0 && /^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(line)) {
-      name = line.slice(hi + 1);
-      try { name = decodeURIComponent(name); } catch (e) {}
-    } else if (/^name\s*:/.test(line)) {
-      name = line.replace(/^name\s*:\s*/, "").replace(/^["']|["']$/g, "");
-    } else {
-      var eq = line.indexOf("=");
-      if (eq > 0) name = line.slice(0, eq).trim();
-    }
-    if (name && /(剩余流量|已用流量|总流量|流量重置|到期|过期|套餐|Expire|Traffic|Remaining)/i.test(name) && /[0-9]/.test(name)) {
-      if (hits.indexOf(name) < 0) hits.push(name);
-    }
-  }
-  return hits.join("\n");
-}
-function notifyResult(result, rawContent) {
-  try {
-    if (type !== 1 || !(ntf || cnt || info)) return;
-    if (typeof $notification === "undefined" || !$notification || !$notification.post) return;
-    var traffic = "";
-    if (info) {
-      traffic = trafficFromHeader() || trafficFromInfoNodes(rawContent);
-    }
-    var summary = "节点 " + processResultMeta.nodeCount + " 个";
-    var excluded = processResultMeta.excluded + importExcluded;
-    if (excluded) summary += "，排除 " + excluded + " 个";
-    var imported = (importItemsCache && importItemsCache.length) ? importItemsCache.length : 0;
-    if (imported) summary += "，导入 " + imported + " 个";
-    var body;
-    if (cnt) {
-      var nodeLines = str(result).split("\n").filter(function (x) { return x.trim(); });
-      var shown = nodeLines.slice(0, 40);
-      body = (traffic ? traffic + "\n" : "") + summary + "\n" + shown.join("\n") +
-        (nodeLines.length > shown.length ? "\n…共 " + nodeLines.length + " 个节点" : "");
-    } else {
-      body = summary + (traffic ? "\n" + traffic : "");
-    }
-    $notification.post("🔔 Loon资源解析器", cnt ? "节点明细" : "解析完成", body);
-  } catch (e) {
-    console.log("[解析器][通知] 发送失败：" + e);
-  }
-}
 function finish(content, fromUserAgent) {
   logStartupOnce();
   processResultMeta = { nodeCount: 0, subCount: 0, reason: "", excluded: 0 };
@@ -2282,7 +2184,6 @@ function finish(content, fromUserAgent) {
     (tail ? "（" + tail + "）" : "") +
     "，耗时=" + (Date.now() - processStartedAt) + "ms");
   if (type === 1) console.log("[解析器][提示] Loon 会自动排除流量信息等节点，数量有出入属正常");
-  notifyResult(result, content);
 $done(result);
 }
 var uriConvertStats = { converted: 0, kept: 0, reasons: {} };
@@ -2837,9 +2738,6 @@ function buildUriItem(rawLine, forcedProfile) {
     if (arg.suf !== undefined) suf = str(arg.suf);
     if (arg.emoji !== undefined) emoji = bool(arg.emoji);
     if (arg.flag !== undefined) flag = bool(arg.flag);
-    if (arg.ntf !== undefined) ntf = bool(arg.ntf);
-    if (arg.cnt !== undefined) cnt = bool(arg.cnt);
-    if (arg.info !== undefined) info = bool(arg.info);
     if (arg.rename !== undefined) rename = str(arg.rename);
     if (arg.sort !== undefined) sort = str(arg.sort);
     if (arg.exc !== undefined) exc = str(arg.exc);
