@@ -65,3 +65,8 @@ https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Loon_Resource_Parser.
 导入链接：
 
 https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/GitHub_429.lpx
+### Spotify
+
+导入链接：
+
+https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Spotify.lpx
