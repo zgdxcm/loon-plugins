@@ -515,7 +515,12 @@ async function mlnbRunTask() {
     tail.push("CK 状态正常");
     lines.push(tail.join(" · "));
 
-    mlnbNotify(sub, lines.join("\n"));
+    const failOnly = typeof $argument !== "undefined" && $argument && $argument.failOnlyNotify === true;
+    if (failOnly && signedOk) {
+        console.log("[" + MLNB_NAME + "] " + sub + "（仅失败通知，成功不发通知）");
+    } else {
+        mlnbNotify(sub, lines.join("\n"));
+    }
 }
 
 if (typeof $response !== "undefined" && $response) {
