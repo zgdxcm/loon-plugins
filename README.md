@@ -42,7 +42,7 @@ https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/PingMe_CheckIn.lpx
 
 https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/PingMe_WeTalk.lpx
 
-### NS论坛签到
+### NodeSeek 签到
 
 导入链接：
 

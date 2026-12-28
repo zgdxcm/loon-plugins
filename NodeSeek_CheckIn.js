@@ -10,12 +10,13 @@
 [Loon 插件]
 由 NodeSeek_CheckIn.lpx 引用本脚本（用户本地原脚本整合版）：
 - http-response 登录网站后点击个人名称，查看个人名片信息时捕获 token（多账号）
-- cron 每天 08:00 自动签到并查询鸡腿总数（插件参数 nsCron 可改）
+- cron 自动签到并查询鸡腿总数（插件参数 CronExp 可改，默认每天 00:07）
 - 插件开关「随机鸡腿」控制随机/固定，默认固定 5 个（原 BoxJS 设置 nodeseek_default 仍作兜底）
 - 存储 key 与原脚本相同（nodeseek_data），已抓的 token 可直接沿用
 原脚本：https://gist.githubusercontent.com/Sliverkiss/2b5acc2c4960dd06618c6912302c2c7f/raw/nodeseek.js
 */
 const $ = new Env("NodeSeek");
+if (typeof $argument !== "undefined" && $argument && $argument.LogLevel === "off") { $.log = () => {}; $.isMuteLog = true; }
 const ckName = "nodeseek_data";
 const userCookie = $.toObj($.isNode() ? process.env[ckName] : $.getdata(ckName)) || [];
 //用户多账号配置
@@ -25,8 +26,8 @@ const notify = $.isNode() ? require('./sendNotify') : '';
 //debug
 $.is_debug = ($.isNode() ? process.env.IS_DEDUG : $.getdata('is_debug')) || 'false';
 //是否固定鸡腿
-$.is_default = (typeof $argument !== 'undefined' && $argument && typeof $argument.nsRandom === 'boolean')
-    ? String($argument.nsRandom)
+$.is_default = (typeof $argument !== 'undefined' && $argument && (typeof $argument.Random === 'boolean' || typeof $argument.nsRandom === 'boolean'))
+    ? String(typeof $argument.Random === 'boolean' ? $argument.Random : $argument.nsRandom)
     : (($.isNode() ? process.env['nodeseek_default'] : $.getdata('nodeseek_default')) || 'false');
 //------------------------------------------
 async function main() {
@@ -157,6 +158,8 @@ async function getCookie() {
         let Body = $.toObj($response.body);
         if (!(token && Body)) throw new Error("获取token失败！请检查配置是否正确");
         let { member_id, member_name } = Body?.detail ?? {};
+        const wantUid = (typeof $argument !== "undefined" && $argument && $argument.USER_ID) ? String($argument.USER_ID).trim() : "";
+        if (wantUid && String(member_id) !== wantUid) { $.log(`[NodeSeek] UID ${member_id} 与设置 ${wantUid} 不符，跳过捕获`); return; }
         const newData = {
             "userId": member_id,
             "token": token,
@@ -191,7 +194,7 @@ async function getCookie() {
 
 /** ---------------------------------固定不动区域----------------------------------------- */
 //prettier-ignore
-async function sendMsg(a) { a && ($.isNode() ? await notify.sendNotify($.name, a) : $.msg($.name, $.title || "", a, { "media-url": $.avatar })) }
+async function sendMsg(a) { if (typeof $argument !== "undefined" && $argument && $argument.Notify === false) return; a && ($.isNode() ? await notify.sendNotify($.name, a) : $.msg($.name, $.title || "", a, { "media-url": $.avatar })) }
 function DoubleLog(o) { o && ($.log(`${o}`), $.notifyMsg.push(`${o}`)) };
 async function checkEnv() { try { if (!userCookie?.length) throw new Error("no available accounts found"); $.log(`\n[INFO]检测到 ${userCookie?.length ?? 0} 个账号\n`), $.userList.push(...userCookie.map((o => new UserInfo(o))).filter(Boolean)) } catch (o) { throw o } }
 function debug(g, e = "debug") { "true" === $.is_debug && ($.log(`\n-----------${e}------------\n`), $.log("string" == typeof g ? g : $.toStr(g) || `debug error => t=${g}`), $.log(`\n-----------${e}------------\n`)) }

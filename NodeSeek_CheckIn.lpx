@@ -1,37 +1,25 @@
-#!name = NS论坛签到
-#!desc = NodeSeek 论坛每日自动签到领鸡腿（默认固定 5 个，插件设置里可切换随机）：登录网站后点击个人名称查看名片信息自动捕获 token，支持多账号，之后每天 08:00 自动签到并查询鸡腿总数，定时可在插件设置里改；出口走插件 PROXY 策略
-#!author = Sliverkiss（Loon 插件整合）
-#!icon = https://www.nodeseek.com/static/image/favicon/android-chrome-512x512.png
-#!date = 2026-12-28
-#!tag = 签到,NodeSeek
+#!name = NodeSeek 签到
+#!desc = 自动签到领鸡腿 · token 抓取 · 随机鸡腿开关 · 导入自选策略
+#!author = 凉心（插件设置与图标）/ Sliverkiss（签到脚本）
+#!homepage = https://github.com/52Lxcloud/ScriptKit
+#!icon = https://raw.githubusercontent.com/52Lxcloud/ScriptKit/main/Icons/nodeseek.png
+#!tag = 凉心Tools
+#!date = 2026-12-28 12:30:16
 #!type = normal
 
-# ============================================
-# Loon 插件版说明
-# 由用户本地原脚本（Sliverkiss 的 nodeseek.js）整合为插件，
-# 脚本本体 NodeSeek_CheckIn.js 与本地版一致，仅把 BoxJS 的
-# 随机/固定设置换成插件开关「随机鸡腿」（默认关=固定 5 个）。
-# 存储 key 与原脚本相同（nodeseek_data），已抓的 token 可直接沿用。
-#
-# 使用方法：
-# 1. 导入本插件，PROXY 策略选能通论坛的策略组，
-#    确保 MitM 已开启且证书已信任；
-# 2. 登录 NodeSeek，点击个人名称查看个人名片信息，
-#    收到「更新token成功」即捕获完成（多账号逐个登录点一次）；
-# 3. 之后每天 08:00 自动签到（NS定时参数可改）；
-# 4. 不要与本地脚本同时启用，避免重复签到、重复通知。
-# ============================================
-
 [Argument]
-nsCron = input,"0 8 * * *",tag=NS定时
-nsRandom = switch,false,tag=随机鸡腿（关=固定5个）
+CronExp = input,"7 0 * * *",tag=签到时间,desc=签到时间 (Cron 表达式)
+USER_ID = input,"",tag=用户UID,desc=用户UID · 留空则任意个人主页触发 token 抓取；填写 /space/ 后的数字则仅匹配该 UID
+Notify = switch,true,tag=签到通知,desc=签到通知开关
+Random = switch,false,tag=随机鸡腿,desc=关=固定领取 5 个鸡腿；开=随机试试手气
+LogLevel = select,"info","off","error","warn","debug","all",tag=日志级别,desc=off/error/warn/info/debug/all (排查问题时填 debug)
 
 [Rule]
 DOMAIN,www.nodeseek.com,PROXY
 
 [Script]
-http-response ^https:\/\/www\.nodeseek\.com\/api\/account\/getInfo\/.+\?readme=1&signature=1&phone=1 script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/NodeSeek_CheckIn.js,requires-body=true,timeout=60,tag=NodeSeek获取token
-cron {nsCron} script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/NodeSeek_CheckIn.js,argument={nsRandom},timeout=120,tag=Nodeseek论坛签到
+http-response ^https:\/\/www\.nodeseek\.com\/api\/account\/getInfo\/.+\?readme=1&signature=1&phone=1 script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/NodeSeek_CheckIn.js, tag=Nodeseek_Header, argument=[{USER_ID},{Notify},{Random},{LogLevel}], requires-body=true, timeout=60, enable=true
+cron {CronExp} script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/NodeSeek_CheckIn.js, tag=Nodeseek_Checkin, argument=[{USER_ID},{Notify},{Random},{LogLevel}], timeout=120, enable=true
 
 [MitM]
 hostname = www.nodeseek.com
