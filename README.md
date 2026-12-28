@@ -105,3 +105,13 @@ mc2u 资源解析器修改版（parser 类型，需 Loon 3.5.1(998)+）：在原
 ```
 https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Loon_Resource_Parser.lpx
 ```
+
+### GitHub429错误
+
+给 github.com 与 *.githubusercontent.com 的请求设置 `Accept-Language: en-us`，避免 GitHub 返回 429 错误（原作者 chaoscard）。需要 MitM 开启且证书已信任。
+
+导入链接：
+
+```
+https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/GitHub_429.lpx
+```
