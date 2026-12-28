@@ -1,5 +1,5 @@
 #!name=Loon资源解析器
-#!desc=主要用于 Loon 标准订阅，对 URI、Base64 URI 及 Clash/Mihomo YAML 订阅提供支持可能效果会有差异。可设置前后缀、添加旗帜（按名称关键词，台湾为🇨🇳）、去除 Emoji、正则命名、正则排序、正则过滤、TLS ClientHello 指纹修改。支持逐行导入节点与订阅合并后统一处理。不适用于加密订阅，拉取失败或无法处理时回退原订阅，🎈请到订阅管理界面配置解析器。
+#!desc=主要用于 Loon 标准订阅，对 URI、Base64 URI 及 Clash/Mihomo YAML 订阅提供支持可能效果会有差异。可设置前后缀、添加旗帜（按名称关键词，台湾为🇨🇳）、去除 Emoji、正则命名、正则排序、正则过滤、TLS ClientHello 指纹修改、禁止更新订阅（冻结节点）。支持逐行导入节点与订阅合并后统一处理。不适用于加密订阅，拉取失败或无法处理时回退原订阅，🎈请到订阅管理界面配置解析器。
 #!author=mc2u[https://github.com/mc2u],吃白饭的大肥鱼[https://www.deepseek.com]（旗帜功能修改）
 #!tag=解析器,节点,订阅
 #!system=
@@ -21,6 +21,8 @@ emoji = switch,false,tag=去除 Emoji,desc=去除节点名称中的 Emoji 和旗
 importNodes = input,"",tag=导入节点,desc=粘贴要导入的节点链接（不是订阅）每行一个（vless://  anytls://等格式 ）会与订阅合并后统一输出不要塞奇奇怪怪的东西进来
 tlsProfile = select,"不处理","global","default","safari-ios18","safari-ios-26","chrome","chrome147",tag=TLS ClientHello 指纹,desc= 修改订阅自带的指纹 没问题不要改 safari-ios-26和chrome147为X25519MLKEM768
 timeout = select,"30","60","120","300",tag=超时配置,desc=设置解析器超时时间默认 30 秒
+freeze = switch,false,tag=禁止更新订阅,desc=开启后该订阅更新时返回上次缓存的节点 节点保持不变 其他订阅不受影响 想更新时先关闭再手动刷新一次 刷新完再开启
+freezeKey = input,"",tag=禁止更新标识,desc=多个订阅都开启禁止更新时每个订阅填一个不同标识区分缓存 只开一个订阅可留空
 
 [Script]
-generic then script("https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Loon_Resource_Parser.js", {${pre}, ${suf}, ${flag}, ${emoji}, ${rename}, ${sort}, ${exc}, ${importNodes}, ${tlsProfile}}) with tag="资源解析器", img_url="https://raw.githubusercontent.com/Loon0x00/Loon0x00.github.io/main/static/img/loon.png", timeout=${timeout}
+generic then script("https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Loon_Resource_Parser.js", {${pre}, ${suf}, ${flag}, ${emoji}, ${rename}, ${sort}, ${exc}, ${importNodes}, ${tlsProfile}, ${freeze}, ${freezeKey}}) with tag="资源解析器", img_url="https://raw.githubusercontent.com/Loon0x00/Loon0x00.github.io/main/static/img/loon.png", timeout=${timeout}

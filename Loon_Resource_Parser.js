@@ -8,6 +8,8 @@ var sort = "";
 var exc = "";
 var importNodes = "";
 var tlsProfile = "";
+var freeze = false;
+var freezeKey = "";
 var importItemsCache = null;
 var importExcluded = 0;
 var importMerged = false;
@@ -25,6 +27,7 @@ function describeConfig() {
   if (sort) parts.push("正则排序=" + sort);
   if (exc) parts.push("正则过滤=" + exc);
   if (tlsProfile && str(tlsProfile).trim() !== "不处理") parts.push("指纹=" + tlsProfile);
+  if (freeze) parts.push("禁止更新订阅");
   return parts.join("，");
 }
 function logJoin(parts) {
@@ -2108,6 +2111,47 @@ function looksLikeNodeResource(text) {
 }
 var typeName = { 0: "config", 1: "nodes", 2: "rules", 3: "rewrites", 4: "scripts", 5: "plugin" };
 
+// 禁止更新订阅：缓存上次解析结果，开启后更新时返回缓存，节点保持不变
+function freezeStoreKey() {
+  return "loon_parser_freeze_" + (freezeKey.trim() || "default");
+}
+function resultHosts(text) {
+  var hosts = {};
+  var lines = str(text).split("\n");
+  for (var i = 0; i < lines.length; i++) {
+    var m = lines[i].match(/=\s*[A-Za-z][\w-]*\s*,\s*([^,\s]+)\s*,/);
+    if (m) hosts[m[1].toLowerCase()] = true;
+  }
+  return hosts;
+}
+function applyFreeze(result) {
+  try {
+    var key = freezeStoreKey();
+    var cachedRaw = $persistentStore.read(key);
+    var cached = null;
+    if (cachedRaw) { try { cached = JSON.parse(cachedRaw); } catch (e) { cached = null; } }
+    if (freeze && cached && cached.result) {
+      var newHosts = resultHosts(result);
+      var oldHosts = cached.hosts || {};
+      var total = 0, hit = 0, newTotal = 0;
+      for (var h in oldHosts) { total++; if (newHosts[h]) hit++; }
+      for (var nh in newHosts) newTotal++;
+      var base = Math.min(total, newTotal);
+      if (base === 0 || hit / base >= 0.5) {
+        console.log("[解析器][禁止更新] 返回缓存节点，本次订阅内容未生效");
+        return cached.result;
+      }
+      console.log("[解析器][禁止更新] 新内容与缓存差异过大（可能是另一个订阅共用同一标识），本次正常更新且不覆盖缓存");
+      return result;
+    }
+    var hosts = resultHosts(result);
+    $persistentStore.write(JSON.stringify({ result: result, hosts: hosts, time: Date.now() }), key);
+    if (freeze) console.log("[解析器][禁止更新] 首次开启，已缓存当前节点，之后更新将保持不变");
+  } catch (e) {
+    console.log("[解析器][禁止更新] 缓存处理失败，按正常更新：" + e);
+  }
+  return result;
+}
 function finish(content) {
   logStartupOnce();
   processResultMeta = { nodeCount: 0, subCount: 0, reason: "", excluded: 0 };
@@ -2132,6 +2176,7 @@ function finish(content) {
     (tail ? "（" + tail + "）" : "") +
     "，耗时=" + (Date.now() - processStartedAt) + "ms");
   if (type === 1) console.log("[解析器][提示] Loon 会自动排除流量信息等节点，数量有出入属正常");
+  if (type === 1 && processResultMeta.nodeCount > 0) result = applyFreeze(result);
 $done(result);
 }
 var uriConvertStats = { converted: 0, kept: 0, reasons: {} };
@@ -2691,6 +2736,8 @@ function buildUriItem(rawLine, forcedProfile) {
     if (arg.exc !== undefined) exc = str(arg.exc);
     if (arg.importNodes !== undefined) importNodes = str(arg.importNodes);
     if (arg.tlsProfile !== undefined) tlsProfile = str(arg.tlsProfile);
+    if (arg.freeze !== undefined) freeze = bool(arg.freeze);
+    if (arg.freezeKey !== undefined) freezeKey = str(arg.freezeKey);
   }
   parseRename();
   parseSort();
