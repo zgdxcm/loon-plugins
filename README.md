@@ -70,3 +70,8 @@ https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/GitHub_429.lpx
 导入链接：
 
 https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Spotify.lpx
+### YouTube
+
+导入链接：
+
+https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/YouTube.lpx
