@@ -21,7 +21,7 @@
 [Script]
 http-response ^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile) script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Mlnb_CheckIn.js,requires-body=true,timeout=10,tag=茉莉奶白登录捕获
 http-request ^https?:\/\/webapi\.qmai\.cn\/web\/.* script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Mlnb_CheckIn.js,requires-body=false,timeout=10,tag=茉莉奶白CK捕获
-cron "25 8,12,20 * * *" script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Mlnb_CheckIn.js,timeout=120,tag=茉莉奶白
+cron "25 8 * * *" script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Mlnb_CheckIn.js,timeout=120,tag=茉莉奶白
 
 [MitM]
 hostname = webapi.qmai.cn
