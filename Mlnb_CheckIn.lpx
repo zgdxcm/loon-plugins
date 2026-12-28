@@ -2,9 +2,12 @@
 #!desc = 茉莉奶白小程序每日自动签到，天数阶梯奖励随签到自动发放并核对发放记录与下一档进度；活动 ID 按月自动获取；自动捕获并刷新登录态，定时校验 CK、捕获新 token 自动切换（打开茉莉奶白小程序一次即可自动获取或恢复登录态，无需手动复制）
 #!author = TG@ZenMoFiShi（Loon 适配）
 #!icon = https://imgs.biaotianxia.com/pic/6762/67620759.jpg
-#!date = 2026-12-28
+#!date = 2026-12-28 20:30
 #!tag = 签到,茉莉奶白
 #!type = normal
+
+[Argument]
+failOnlyNotify = switch,true,tag=仅失败通知,desc=开=签到成功或今日已签到不发通知，签到失败才通知；关=每次签到都通知
 
 # ============================================
 # Loon 插件版说明
@@ -18,9 +21,6 @@
 # 3. 之后每天 08:25、12:25、20:25 自动签到并校验 CK；
 # 4. 「仅失败通知」默认开启，签到成功不发通知，失败才通知。
 # ============================================
-
-[Argument]
-failOnlyNotify = switch,true,tag=仅失败通知,desc=开=签到成功或今日已签到不发通知，签到失败才通知；关=每次签到都通知
 
 [Script]
 http-response ^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile) script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Mlnb_CheckIn.js,requires-body=true,timeout=10,tag=茉莉奶白登录捕获
