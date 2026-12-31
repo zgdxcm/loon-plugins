@@ -1,9 +1,9 @@
 #!name = PingMe&WeTalk
 #!desc = PingMe 与 WeTalk 每日签到 + 5 次视频奖励整合版，支持多账号；任务与 token 捕获各自独立开关，定时可改，出口走插件 PROXY 策略。首次使用先打开 PM'token / WT'token 开关，打开对应 App「我的」页等待余额加载抓 CK，抓完可关掉 token 开关
-#!author = PingMe 奶思兼容版（fmz200）+ WeTalk TG@ZenMoFiShi 原作 Loon 适配整合
+#!author = TG@ZenMoFiShi 原作最新逻辑 + Loon API 适配整合
 #!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/ee/7a/87/ee7a8741-3d75-66f4-009c-14e0ab30475b/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg
 #!loon_version = 3.2.4(787)
-#!date = 2026-12-31 08:56
+#!date = 2026-12-31 08:57
 #!tag = 签到,PingMe,WeTalk
 #!type = normal
 
@@ -37,10 +37,11 @@ DOMAIN,api.pingmeapp.net,PROXY
 DOMAIN,api.wetalkapp.com,PROXY
 
 [Script]
-http-request ^https:\/\/api\.pingmeapp\.net\/app\/queryBalanceAndBonus script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cookie/get_cookie.js,timeout=60,enable=true,tag=PingMe获取签到参数
+http-request ^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) script-path=https://cdn.jsdelivr.net/gh/zgdxcm/loon-plugins@main/PingMe_CheckIn.js,requires-body=false,timeout=10,enable=true,tag=PingMeCK捕获
+http-response ^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode script-path=https://cdn.jsdelivr.net/gh/zgdxcm/loon-plugins@main/PingMe_CheckIn.js,requires-body=true,timeout=10,enable=true,tag=PingMe邀请码捕获
 http-request ^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) script-path=https://cdn.jsdelivr.net/gh/zgdxcm/loon-plugins@main/WeTalk_CheckIn.js,requires-body=false,timeout=10,enable=true,tag=WeTalkCK捕获
 http-response ^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode script-path=https://cdn.jsdelivr.net/gh/zgdxcm/loon-plugins@main/WeTalk_CheckIn.js,requires-body=true,timeout=10,enable=true,tag=WeTalk邀请码捕获
-cron {pmCron} script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/PingMe/PingMeSignin.js,timeout=300,enable={pmTask},tag=PingMe签到
+cron {pmCron} script-path=https://cdn.jsdelivr.net/gh/zgdxcm/loon-plugins@main/PingMe_CheckIn.js,timeout=600,enable={pmTask},tag=PingMe签到与5次视频
 cron {wtCron} script-path=https://cdn.jsdelivr.net/gh/zgdxcm/loon-plugins@main/WeTalk_CheckIn.js,timeout=600,enable={wtTask},tag=WeTalk签到与5次视频
 [MitM]
 hostname = api.pingmeapp.net, api.wetalkapp.com
