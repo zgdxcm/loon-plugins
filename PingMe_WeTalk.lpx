@@ -1,47 +1,27 @@
 #!name = PingMe&WeTalk
-#!desc = PingMe 与 WeTalk 每日签到 + 5 次视频奖励整合版，支持多账号；任务与 token 捕获各自独立开关，定时可改，出口走插件 PROXY 策略。首次使用先打开 PM'token / WT'token 开关，打开对应 App「我的」页等待余额加载抓 CK，抓完可关掉 token 开关
-#!author = TG@ZenMoFiShi 原作最新逻辑 + Loon API 适配整合
-#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/ee/7a/87/ee7a8741-3d75-66f4-009c-14e0ab30475b/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg
+#!desc = PingMe跟WeTalk每日签到，支持多账号。分流指定到包含所有节点的round-robin策略组。多账号使用方法：打开获取token开关登录不同的账号，点击我的页面。⚠️不要从app里面直接退出登录，卸载app重新安装，登录另一个需要签到的账号，以此类推
+#!date = 2027-01-01 22:56
+#!author = 怎么肥事[https://t.me/Nzmgs] luckyday[https://t.me/blessedday_bot]
+#!icon = https://raw.githubusercontent.com/axhani/icon/refs/heads/main/pingme&wetalk.png
 #!loon_version = 3.2.4(787)
-#!date = 2026-12-31 08:57
-#!tag = 签到,PingMe,WeTalk
-#!type = normal
-
-# ============================================
-# 整合说明
-# 把 PingMe_CheckIn 与 WeTalk_CheckIn 两个插件合成一个，
-# 脚本本体仍引用仓库里的 PingMe_CheckIn.js / WeTalk_CheckIn.js，
-# 存储 key 与单独版相同：已用单独版抓过 CK 的不用重新抓。
-# 不要与单独版（或旧的 PingMe&WeTalk 插件）同时启用，
-# 否则定时任务会重复执行、重复通知。
-#
-# 设置项：
-# - PingMe任务 / WeTalk任务：定时签到总开关，默认开
-# - PM'token / WT'token：CK 捕获开关，默认关；
-#   首次抓 CK 或 CK 失效时打开，抓到后可关
-# - PM定时 / WT定时：cron 表达式，默认每天 08:00/20:00 与 08:30/20:30
-# - PROXY：两个 App 接口的出口策略，导入时自选，之后可在插件设置里改；
-#   某账号被风控（retcode 100008）时脚本仍会自动切直连重试并记住
-# ============================================
+#!tag = 自动签到脚本
 
 [Argument]
-pmTask = switch,true,tag=PingMe任务
-wtTask = switch,true,tag=WeTalk任务
-pmToken = switch,false,tag=PM'token
-wtToken = switch,false,tag=WT'token
-pmCron = input,"0 8,20 * * *",tag=PM定时
-wtCron = input,"30 8,20 * * *",tag=WT定时
+arg1 = switch,true,tag=PingMe任务
+arg2 = switch,true,tag=WeTalk任务
+arg3 = switch,true,tag=PM'token
+arg4 = switch,true,tag=WT'token
+arg5 = input,"0 8,20 * * *",tag=PM定时
+arg6 = input,"30 8,20 * * *",tag=WT定时
 
 [Rule]
-DOMAIN,api.pingmeapp.net,PROXY
-DOMAIN,api.wetalkapp.com,PROXY
+DOMAIN, api.pingmeapp.net, PROXY
 
 [Script]
-http-request ^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) script-path=https://cdn.jsdelivr.net/gh/zgdxcm/loon-plugins@main/PingMe_CheckIn.js,requires-body=false,timeout=10,enable=true,tag=PingMeCK捕获
-http-response ^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode script-path=https://cdn.jsdelivr.net/gh/zgdxcm/loon-plugins@main/PingMe_CheckIn.js,requires-body=true,timeout=10,enable=true,tag=PingMe邀请码捕获
-http-request ^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo) script-path=https://cdn.jsdelivr.net/gh/zgdxcm/loon-plugins@main/WeTalk_CheckIn.js,requires-body=false,timeout=10,enable=true,tag=WeTalkCK捕获
-http-response ^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode script-path=https://cdn.jsdelivr.net/gh/zgdxcm/loon-plugins@main/WeTalk_CheckIn.js,requires-body=true,timeout=10,enable=true,tag=WeTalk邀请码捕获
-cron {pmCron} script-path=https://cdn.jsdelivr.net/gh/zgdxcm/loon-plugins@main/PingMe_CheckIn.js,timeout=600,enable={pmTask},tag=PingMe签到与5次视频
-cron {wtCron} script-path=https://cdn.jsdelivr.net/gh/zgdxcm/loon-plugins@main/WeTalk_CheckIn.js,timeout=600,enable={wtTask},tag=WeTalk签到与5次视频
+cron {arg5} script-path=https://luckyday.kdns.fr/refs/heads/main/Script%20/Tasks/PingMe.js, timeout=600,enable= {arg1},tag=PingMe签到任务
+cron {arg6} script-path=https://luckyday.kdns.fr/refs/heads/main/Script%20/Tasks/WeTalk.js, timeout=600,enable= {arg2},tag=WeTalk签到任务
+http-request ^https:\/\/api\.pingmeapp\.net\/app\/queryBalanceAndBonus script-path=https://luckyday.kdns.fr/refs/heads/main/Script%20/Tasks/PingMe.js, timeout=300, enable = {arg3}, tag=PingMe (token）
+http-request ^https:\/\/api\.wetalkapp\.com\/app\/queryBalanceAndBonus script-path=https://luckyday.kdns.fr/refs/heads/main/Script%20/Tasks/WeTalk.js, timeout=300, enable = {arg4}, tag=WeTalk（token）
+
 [MitM]
 hostname = api.pingmeapp.net, api.wetalkapp.com
