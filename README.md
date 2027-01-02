@@ -75,3 +75,9 @@ https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Spotify.lpx
 导入链接：
 
 https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/YouTube.lpx
+
+### 中国移动签到Pro
+
+导入链接：
+
+https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign_Pro.lpx

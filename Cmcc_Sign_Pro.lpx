@@ -1,0 +1,23 @@
+#!name = 中国移动签到Pro
+#!desc = 每日签到+AI豆任务/豆苗/周三拼图/云盘签到/周六游戏，CK失效自动刷新。自动兑换、秒杀、周六抽奖为开关默认关，验证后再开。首次冷启动中国移动App并进入签到页抓凭证。
+#!author = FFFF（Surge原版）/ 张狗蛋（Loon适配）
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6c/b1/2b/6cb12b04-241d-1b2b-83b9-a73d04ff5200/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg
+#!date = 2027-01-02 13:11
+#!tag = 签到,中国移动
+#!type = normal
+
+[Argument]
+autoExchange = switch,false,tag=自动兑换话费券,desc=开后AI豆够兑时自动兑换话费券（默认关，先验证签到再开）
+seckill = switch,false,tag=12点秒杀,desc=开后每天11:59自动秒杀1元话费券（默认关）
+lottery = switch,false,tag=周六抽奖,desc=开后周六12:03自动抽奖，10游戏币/抽（默认关）
+
+[Script]
+http-request ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign_Pro.js,requires-body=true,timeout=10,tag=中国移动凭证抓取
+http-request ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(LN\/.+\/autoLogin|DN\/multipleInterfaces\/) script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign_Pro.js,requires-body=true,timeout=10,tag=AI豆苗凭证抓取
+http-request ^https:\/\/(mrp\.mcloud\.139\.com|orches\.yun\.139\.com|user-njs\.yun\.139\.com)\/ script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign_Pro.js,requires-body=true,timeout=10,tag=移动云盘凭证抓取
+cron "1 11 * * *" script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign_Pro.js,argument=[{autoExchange}],timeout=300,tag=中国移动签到
+cron "59 11 * * *" script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign_Pro.js,argument="seckill",enable={seckill},timeout=300,tag=中国移动秒杀
+cron "3 12 * * 6" script-path=https://raw.githubusercontent.com/zgdxcm/loon-plugins/main/Cmcc_Sign_Pro.js,argument="lottery",enable={lottery},timeout=300,tag=中国移动周六抽奖
+
+[MitM]
+hostname = wx.10086.cn, client.app.coc.10086.cn, mrp.mcloud.139.com, orches.yun.139.com, user-njs.yun.139.com
